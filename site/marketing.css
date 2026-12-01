@@ -1,0 +1,10 @@
+/* Additions for the landing pages; works with the existing style.css */
+.hero{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:18px;align-items:start}
+.hero video{width:100%;border-radius:14px;background:#000;aspect-ratio:9/16;object-fit:cover}
+.hero.land{grid-template-columns:1fr}.hero.land video{aspect-ratio:16/9}
+video.wide{width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
+.shots{display:flex;gap:10px;overflow-x:auto}.shots img{height:300px;border-radius:12px;border:1px solid #e5ddcd}
+.shots.land img{height:auto;width:280px}
+.link{color:var(--ink);font-weight:600;margin-left:10px}.small{font-size:15px;color:var(--muted)}
+body.garden{--bg:#EEF7FB;--ink:#4A3A2D}ul{padding-left:20px}li{margin:6px 0}
+@media (max-width:520px){.hero{grid-template-columns:1fr}.hero video{max-width:190px;margin:0 auto;display:block}.hero.land video{max-width:100%}}
