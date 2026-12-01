@@ -6,7 +6,8 @@ on:
     - cron: "7 5 * * *"    # 00:07 CDT / 23:07 CST (no-op until the Chicago day arrives)
     - cron: "7 6 * * *"    # 00:07 CST / 01:07 CDT
     - cron: "37 6 * * *"   # retry window
-    - cron: "17 12 * * *"  # daytime catch-up and heartbeat
+    - cron: "17 12 * * *"  # daytime catch-up
+    - cron: "41 */3 * * *" # heartbeat every 3 hours (proves the schedule runs without the Mac)
   workflow_dispatch:
 permissions:
   contents: write
