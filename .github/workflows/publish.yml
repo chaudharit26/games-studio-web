@@ -1,0 +1,52 @@
+name: publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 5 * * *"    # 00:07 CDT / 23:07 CST (no-op until the Chicago day arrives)
+    - cron: "7 6 * * *"    # 00:07 CST / 01:07 CDT
+    - cron: "37 6 * * *"   # retry window
+    - cron: "17 12 * * *"  # daytime catch-up and heartbeat
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        run: python3 scripts/release_due.py
+      - if: steps.due.outputs.changed == '1'
+        run: |
+          git config user.name "studio-release-bot"
+          git config user.email "studio-release-bot@users.noreply.github.com"
+          git add site
+          git commit -m "Scheduled release $(TZ=America/Chicago date +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Verify live
+        run: |
+          sleep 20
+          DAY=$(TZ=America/Chicago date +%F)
+          BASE="${{ steps.deploy.outputs.page_url }}"
+          curl -fsS "${BASE}play/one-more-move/daily/index.json" | tee index.json
+          if grep -q "\"$DAY\"" index.json; then
+            curl -fsS "${BASE}play/one-more-move/daily/$DAY.json" | sha256sum | cut -c1-64 > live.sha
+            python3 -c "import json,sys; m=json.load(open('reserve/one-more-move/approved.json')); e=m.get('$DAY'); live=open('live.sha').read().strip(); print('approved' if e and e['sha256']==live else 'MISMATCH'); sys.exit(0 if e and e['sha256']==live else 1)"
+          else
+            echo "No release for $DAY on the live site yet"
+          fi
