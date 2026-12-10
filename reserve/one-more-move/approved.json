@@ -78,5 +78,9 @@
  "2026-12-19": {
   "sha256": "8a555079c84741526f8a1e3ae41a6ff36afe893eace0a3f87265d5d10cfae676",
   "work_id": "cand-20261203-d3bd01"
+ },
+ "2026-12-20": {
+  "sha256": "395a0fb3490f644fbb9710b119a12ac60aa548fe5344dc99c46f1161acb4384a",
+  "work_id": "cand-20261204-af7ce9"
  }
 }
