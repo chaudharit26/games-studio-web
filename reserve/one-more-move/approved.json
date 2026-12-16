@@ -102,5 +102,9 @@
  "2026-12-25": {
   "sha256": "de977574ffbbb34a1ec91f3004cc5e7eb31cede950ba9c832a88a78d4b003009",
   "work_id": "cand-20261209-8d5b8d"
+ },
+ "2026-12-26": {
+  "sha256": "98f344ae9f70ed2d19a4f26b5f353bcbb719f250c11af238c6bc17daaf251fa5",
+  "work_id": "cand-20261210-798e5b"
  }
 }
