@@ -134,5 +134,9 @@
  "2027-01-02": {
   "sha256": "be4a09233b57950f41c8e46c038628bd43ade65e8b31ec55edb3af8b5703c9ae",
   "work_id": "cand-20261217-e47607"
+ },
+ "2027-01-03": {
+  "sha256": "5216bfeb41cdc0b317cc4fea5a0976b7f733a0e9cd97cbef3bc93ffdce9cc153",
+  "work_id": "cand-20261218-f934cf"
  }
 }
