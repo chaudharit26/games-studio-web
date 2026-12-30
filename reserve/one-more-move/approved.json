@@ -158,5 +158,9 @@
  "2027-01-08": {
   "sha256": "cfb12fea0b19981ffd4cbde2b0ef6db7acbccec49a34cf3fb8b532e60e47d730",
   "work_id": "cand-20261223-c14b0e"
+ },
+ "2027-01-09": {
+  "sha256": "75251cc8253057b6c4c011ba125d6320af34140fbb9c40bacae69474ea0df441",
+  "work_id": "cand-20261224-f86e7e"
  }
 }
