@@ -170,5 +170,9 @@
  "2027-01-11": {
   "sha256": "99a5c2aadba2c4d25607df935bef116ab9aba7ef7e9e734c51a4764cd76f2725",
   "work_id": "cand-20261226-30e673"
+ },
+ "2027-01-12": {
+  "sha256": "1074f22f1b906e8b22e9fc8bdfea8f9a0cb266245121c565f7db335d7b4f17cb",
+  "work_id": "cand-20261227-603858"
  }
 }
